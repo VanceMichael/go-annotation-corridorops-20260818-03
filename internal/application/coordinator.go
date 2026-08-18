@@ -39,15 +39,9 @@ type DecisionResponse struct {
 }
 
 var evaluators = map[string]func(policy.Context) (policy.Result, error){
-	"InspectionWindowIsSafe":         policy.EvaluateInspectionWindowIsSafe,
-	"InspectionWindowDoesNotOverlap": policy.EvaluateInspectionWindowDoesNotOverlap,
-	"PlanFitsBudget": func(ctx policy.Context) (policy.Result, error) {
-		result, err := policy.EvaluatePlanFitsBudget(ctx)
-		if err != nil {
-			return policy.Result{}, err
-		}
-		return result, nil
-	},
+	"InspectionWindowIsSafe":            policy.EvaluateInspectionWindowIsSafe,
+	"InspectionWindowDoesNotOverlap":    policy.EvaluateInspectionWindowDoesNotOverlap,
+	"PlanFitsBudget":                    policy.EvaluatePlanFitsBudget,
 	"AccessSlotHasCapacity":             policy.EvaluateAccessSlotHasCapacity,
 	"PlanCanBeApproved":                 policy.EvaluatePlanCanBeApproved,
 	"VehicleCanBeReserved":              policy.EvaluateVehicleCanBeReserved,
